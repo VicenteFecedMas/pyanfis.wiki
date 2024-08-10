@@ -4,6 +4,15 @@ In this page you will find an explanation for each and every piece of the code. 
 ```python
 CLASS    pyanfis.functions.LinearZ(shoulder, foot)
 ```
+
+**parameters**
+- shoulder(***float***) - position of the shoulder of the function.
+- foot(***float***) - position of the foot of the function.
+### Example
+```python
+CLASS    pyanfis.functions.LinearZ(shoulder, foot)
+```
+
 ## Linear S
 ```python
 CLASS    pyanfis.functions.LinearS(foot, shoulder> 1. * )
