@@ -7,6 +7,9 @@
    - [Bell](https://github.com/VicenteFecedMas/pyanfis/wiki/Bell)
 - [Universe](https://github.com/VicenteFecedMas/pyanfis/wiki/Universe)
 - [Algorithms]()
+   - [Backpropagation](https://github.com/VicenteFecedMas/pyanfis/wiki/Backpropagation)
+   - [LSE](https://github.com/VicenteFecedMas/pyanfis/wiki/LSE)
+   - [RLSE](https://github.com/VicenteFecedMas/pyanfis/wiki/RLSE)
 
 - [Layers](https://github.com/VicenteFecedMas/pyanfis/wiki/Layers)
    - [Antecedents](https://github.com/VicenteFecedMas/pyanfis/wiki/Antecedents)
