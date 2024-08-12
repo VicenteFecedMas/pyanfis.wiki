@@ -2,11 +2,11 @@
 CLASS    pyanfis.functions.LinearS(foot, shoulder)
 ```
 
-# parameters
+## Parameters
 - shoulder(***float***) - position of the shoulder of the function.
 - foot(***float***) - position of the foot of the function.
 
-# Example
+## Example
 ```python
 >>> from pyanfis.functions import LinearS
 
