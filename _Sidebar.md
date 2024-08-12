@@ -1,4 +1,4 @@
-- [Functions]()
+- [Functions](https://github.com/VicenteFecedMas/pyanfis/wiki/Functions)
    - [Linear Z]()
    - [Linear S]()
    - [Gauss]()
