@@ -2,7 +2,7 @@
 CLASS    pyanfis.functions.LinearZ(shoulder, foot)
 ```
 
-## parameters
+## Parameters
 - shoulder(***float***) - position of the shoulder of the function.
 - foot(***float***) - position of the foot of the function.
 
