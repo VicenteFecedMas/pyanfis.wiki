@@ -7,7 +7,7 @@
    - [Bell](https://github.com/VicenteFecedMas/pyanfis/wiki/Bell)
 
 - [Universe](https://github.com/VicenteFecedMas/pyanfis/wiki/Universe)
-- [Antecedents]()
+- [Antecedents](https://github.com/VicenteFecedMas/pyanfis/wiki/Antecedents)
 - [Algorithms]()
 - [Rules]()
 - [Consequents]()
