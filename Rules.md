@@ -4,3 +4,4 @@ This will be the second layer of an ANFIS. Every node in this layer is a circle 
 - Larsen: $w_{i}=min\left(\mu_{A_{i}}(x), \mu_{B_{i}}(x)\right)$
 
 Each node output represents the firing strength of a rule.
+
