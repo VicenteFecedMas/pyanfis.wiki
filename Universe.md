@@ -2,12 +2,12 @@
 CLASS    pyanfis.functions.Universe(name, range)
 ```
 
-**parameters**
+## Parameters
 - name(***str***) - name of the universe.
 - range(***tuple(float, float)***) - range of the universe, it should go from minimum to maximum.
 - functions(***dict***) - dictionary with the functions inside a universe.
 
-**Example**
+## Example
 ```python
 >>> from pyanfis.functions import LinearZ, LinearS, Gauss, Universe
 
