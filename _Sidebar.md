@@ -1,7 +1,8 @@
-- [Functions](https://github.com/VicenteFecedMas/pyanfis/wiki/Functions)
+[https://github.com/VicenteFecedMas/pyanfis/wiki/][base]
+- [Functions]([base]: Functions)
    - [Linear Z](https://github.com/VicenteFecedMas/pyanfis/wiki/LinearZ)
    - [Linear S](https://github.com/VicenteFecedMas/pyanfis/wiki/LinearS)
-   - [Gauss]()
+   - [Gauss](https://github.com/VicenteFecedMas/pyanfis/wiki/Gauss)
    - [Triangular]()
    - [Sigmoid]()
 
