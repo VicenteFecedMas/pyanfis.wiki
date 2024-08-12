@@ -1,4 +1,10 @@
-In this section you will be able to find an explanation on how the antecedents work.
+This will be the first layer of an ANFIS. Every $node_i$ in this layer is a square node with a node function
+
+$$
+O_{i}^{1}=\mu_{A_{i}}(x)
+$$
+
+where $x$ is the input to $node_i$ , and A, is the linguistic label (small , large, etc.) associated with this node function. In other words, $O_{i}^{1}$ is the membership function of $A_{i}$ and it specifies the degree to which the given $x$ satisfies the quantifier $A_{i}$. Parameters in this layer are referred to as premise parameters.
 
 ```python
 CLASS    pyanfis.antecedents.Antecedents(num_inputs)
