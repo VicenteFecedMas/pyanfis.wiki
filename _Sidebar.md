@@ -1,0 +1,12 @@
+- [Functions]()
+   - [Linear Z]()
+   - [Linear S]()
+   - [Gauss]()
+   - [Triangular]()
+   - [Sigmoid]()
+
+- [Universe]()
+- [Antecedents]()
+- [Algorithms]()
+- [Rules]()
+- [Consequents]()
