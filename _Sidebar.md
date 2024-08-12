@@ -5,9 +5,14 @@
    - [Triangular](https://github.com/VicenteFecedMas/pyanfis/wiki/Triangular)
    - [Sigmoid](https://github.com/VicenteFecedMas/pyanfis/wiki/Sigmoid)
    - [Bell](https://github.com/VicenteFecedMas/pyanfis/wiki/Bell)
-
 - [Universe](https://github.com/VicenteFecedMas/pyanfis/wiki/Universe)
-- [Antecedents](https://github.com/VicenteFecedMas/pyanfis/wiki/Antecedents)
 - [Algorithms]()
-- [Rules]()
-- [Consequents]()
+
+- [Layers](https://github.com/VicenteFecedMas/pyanfis/wiki/Layers)
+   - [Antecedents](https://github.com/VicenteFecedMas/pyanfis/wiki/Antecedents)
+   - [Rules](https://github.com/VicenteFecedMas/pyanfis/wiki/Rules)
+   - [Normalisation](https://github.com/VicenteFecedMas/pyanfis/wiki/Normalisation)
+   - [Consequents](https://github.com/VicenteFecedMas/pyanfis/wiki/Consequents)
+
+
+
