@@ -4,6 +4,7 @@
    - [Gauss](https://github.com/VicenteFecedMas/pyanfis/wiki/Gauss)
    - [Triangular](https://github.com/VicenteFecedMas/pyanfis/wiki/Triangular)
    - [Sigmoid](https://github.com/VicenteFecedMas/pyanfis/wiki/Sigmoid)
+   - [Bell](https://github.com/VicenteFecedMas/pyanfis/wiki/Bell)
 
 - [Universe]()
 - [Antecedents]()
