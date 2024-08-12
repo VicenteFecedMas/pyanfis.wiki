@@ -6,7 +6,7 @@
    - [Sigmoid](https://github.com/VicenteFecedMas/pyanfis/wiki/Sigmoid)
    - [Bell](https://github.com/VicenteFecedMas/pyanfis/wiki/Bell)
 
-- [Universe]()
+- [Universe](https://github.com/VicenteFecedMas/pyanfis/wiki/Universe)
 - [Antecedents]()
 - [Algorithms]()
 - [Rules]()
