@@ -1,5 +1,5 @@
 - [Functions](https://github.com/VicenteFecedMas/pyanfis/wiki/Functions)
-   - [Linear Z]()
+   - [Linear Z](https://github.com/VicenteFecedMas/pyanfis/wiki/LinearZ)
    - [Linear S]()
    - [Gauss]()
    - [Triangular]()
