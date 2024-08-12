@@ -1,4 +1,3 @@
-# Antecedents
 In this section you will be able to find an explanation on how the antecedents work.
 
 ```python
