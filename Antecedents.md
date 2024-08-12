@@ -1,0 +1,70 @@
+# Antecedents
+In this section you will be able to find an explanation on how the antecedents work.
+
+```python
+CLASS    pyanfis.antecedents.Antecedents(num_inputs)
+```
+
+This class is used to define the range in which a variable is going to be defined in a fuzzy way, it is composed of several functions used to describe it. 
+
+## Example
+```python
+>>> from pyanfis.antecedents import Antecedents
+>>> from pyanfis.functions import LinearZ, LinearS, Gauss, Universe
+>>> import torch
+
+>>> universe_1_params = {
+>>>             "name": "Dummy_Universe_1",
+>>>             "range": (0, 3),
+>>>             "functions": {
+>>>                 "Small": LinearZ(0, 2),
+>>>                 "Medium": Gauss(1.5, 1),
+>>>                 "Big": LinearS(1, 3)
+>>>             }
+>>>         }
+>>>
+>>> universe_2_params = {
+>>>             "name": "Dummy_Universe_2",
+>>>             "range": (0, 6),
+>>>             "functions": {
+>>>                 "Small": LinearZ(0, 4),
+>>>                 "Medium": Gauss(3, 2),
+>>>                 "Big": LinearS(2, 6)
+>>>             }
+>>>         }
+>>>
+>>> antecedents_params = {
+>>>     "universes": {
+>>>         "Input 1": Universe(**universe_1_params),
+>>>         "Input 2": Universe(**universe_2_params)
+>>>         }
+>>>      }
+
+>>> antecedents = Antecedents(**antecedents_params)
+>>> x_1 = torch.linspace(0, 3, 9).unsqueeze(0).unsqueeze(-1)
+>>> x_2 = torch.linspace(0, 6, 9).unsqueeze(0).unsqueeze(-1)
+>>> x = torch.cat((x_1, x_2), dim=2)
+>>> f_x = antecedents(x)
+
+>>> print(x)
+tensor([[[0.0000, 0.0000],
+         [0.3750, 0.7500],
+         [0.7500, 1.5000],
+         [1.1250, 2.2500],
+         [1.5000, 3.0000],
+         [1.8750, 3.7500],
+         [2.2500, 4.5000],
+         [2.6250, 5.2500],
+         [3.0000, 6.0000]]])
+
+>>> print(f_x)
+tensor([[[1.0000, 0.3247, 0.0000, 1.0000, 0.3247, 0.0000],
+         [0.8125, 0.5311, 0.0000, 0.8125, 0.5311, 0.0000],
+         [0.6250, 0.7548, 0.0000, 0.6250, 0.7548, 0.0000],
+         [0.4375, 0.9321, 0.0625, 0.4375, 0.9321, 0.0625],
+         [0.2500, 1.0000, 0.2500, 0.2500, 1.0000, 0.2500],
+         [0.0625, 0.9321, 0.4375, 0.0625, 0.9321, 0.4375],
+         [0.0000, 0.7548, 0.6250, 0.0000, 0.7548, 0.6250],
+         [0.0000, 0.5311, 0.8125, 0.0000, 0.5311, 0.8125],
+         [0.0000, 0.3247, 1.0000, 0.0000, 0.3247, 1.0000]]], grad_fn=<IndexPutBackward0>)
+```
