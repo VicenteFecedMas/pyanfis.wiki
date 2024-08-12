@@ -1,4 +1,3 @@
-# Linear Z
 ```python
 CLASS    pyanfis.functions.LinearZ(shoulder, foot)
 ```
