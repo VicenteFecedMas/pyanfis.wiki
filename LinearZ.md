@@ -17,5 +17,5 @@ CLASS    pyanfis.functions.LinearZ(shoulder, foot)
 tensor([0.0000, 0.3750, 0.7500, 1.1250, 1.5000, 1.8750, 2.2500, 2.6250, 3.0000])
 
 >>> print(f_x)
-tensor([1.0000, 1.0000, 1.0000, 0.8750, 0.5000, 0.1250, 0.0000, 0.0000, 0.0000], grad_fn=<MaximumBackward0>)
+tensor([1.0000, 0.8750, 0.5000, 0.1250, 0.0000, 0.0000, 0.0000], grad_fn=<MaximumBackward0>)
 ```
