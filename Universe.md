@@ -32,7 +32,7 @@ CLASS    pyanfis.functions.Universe(name, range)
 >>> # and 9 rows. Each conlumn relates to a single universe.
 >>> x = torch.linspace(0, 3, 9).unsqueeze(0).unsqueeze(-1)
 
->>>f_x = universe(x)
+>>> f_x = universe(x)
 >>> print(x)
 tensor([[[0.0000],
          [0.3750],
