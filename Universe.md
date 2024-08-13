@@ -1,5 +1,5 @@
 ```python
-CLASS    pyanfis.functions.Universe(name, range)
+CLASS    pyanfis.functions.Universe(name, range, functions)
 ```
 
 ## Parameters
