@@ -28,7 +28,7 @@ from pyanfis.functions import Triangular
 import matplotlib.pyplot as plt
 
 triangular = Triangular(1, 2, 3) # A function with a left foot on 1, peak on 2 and right foot on 3
-x = torch.linspace(0, 3, 100)
+x = torch.linspace(0, 3, 100)  # A tensor with enough appearances for the function to be graphed properly
 f_x = triangular(x)
 
 plt.style.use("classic")
