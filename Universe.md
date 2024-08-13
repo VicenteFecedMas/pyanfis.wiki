@@ -57,3 +57,38 @@ tensor([[[1.0000, 0.3247, 0.0000],
          [0.0000, 0.5311, 0.8125],
          [0.0000, 0.3247, 1.0000]]], grad_fn=<CatBackward0>)
 ```
+
+## Visualisation
+
+```python
+from pyanfis.functions import LinearZ, LinearS, Gauss, Universe
+import matplotlib.pyplot as plt
+
+params = {
+       "name": "Dummy_Universe",
+       "range": (0, 3),
+       "functions": {
+           "Small": LinearZ(0, 2),
+           "Medium": Gauss(1.5, 1),
+           "Big": LinearS(1, 3)
+        }
+     }
+
+universe = Universe(**params)
+
+x = torch.linspace(0, 3, 100).unsqueeze(0).unsqueeze(-1) # A tensor with enough appearances for the function to be graphed properly
+
+f_x = universe(x)
+
+plt.style.use("classic")
+plt.title(universe.name)
+plt.xlabel("x")
+plt.ylabel("f (x)")
+plt.margins(y=0.05)
+for i in f_x[0,:,:].T:
+   plt.plot(x[0, :, 0].detach(), i.detach())
+plt.show()
+```
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b2d4a385-2645-4cb5-a30c-075b74d0f863" alt="Universe"/>
+</p>
