@@ -75,9 +75,7 @@ params = {
      }
 
 universe = Universe(**params)
-
 x = torch.linspace(0, 3, 100).unsqueeze(0).unsqueeze(-1) # A tensor with enough appearances for the function to be graphed properly
-
 f_x = universe(x)
 
 plt.style.use("classic")
