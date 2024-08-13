@@ -34,9 +34,7 @@ plt.style.use("classic")
 plt.title("Linear Z")
 plt.xlabel("x")
 plt.ylabel("f (x)")
-
 plt.margins(y=0.05)
-
 plt.plot(x.detach(), f_x.detach())
 plt.show()
 ```
