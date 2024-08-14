@@ -17,7 +17,8 @@ For convenience, outputs of this layer will be called called normalized firing s
 >>> # layer, numbers between 0 and 1
 >>> f = torch.rand((2,2,3))
 >>> # The aim will be to normalize it to 1, and it is
->>> # expected to receive a batched tensor
+>>> # expected to receive a batched tensor and it will
+>>> # normalize each row of the tensor
 >>> normalized = normalization(f, dim=2, p=1)
 
 >>> print(f)
