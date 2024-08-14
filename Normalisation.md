@@ -5,3 +5,5 @@ $$
 $$
 
 For convenience, outputs of this layer will be called called normalized firing strengths.
+
+## Example
