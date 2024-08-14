@@ -74,3 +74,24 @@ tensor([[[1.0000, 0.3247, 0.0000, 1.0000, 0.3247, 0.0000],
          [0.0000, 0.3247, 1.0000, 0.0000, 0.3247, 1.0000]]], grad_fn=<IndexPutBackward0>)
 ```
 
+## Visualization
+
+```python
+import matplotlib.pyplot as plt
+
+fig, axs = plt.subplots(nrows=1, ncols=len(antecedents.universes), figsize=(15, 5))
+axs = axs.flatten()
+
+for ax, (universe, i) in zip(axs, zip(antecedents.universes.values(), x.T)):
+    ax.set_title(universe.name)
+    ax.set_xlabel("x")
+    ax.set_ylabel("f (x)")
+    ax.margins(y=0.05)
+    i = i.unsqueeze(0)
+    ax.plot(i[0, :, :].detach(), universe(i)[0, :, :].detach())
+
+plt.tight_layout()
+plt.show()
+```
+
+![aefe47d0-de07-442c-b620-c0086368cead](https://github.com/user-attachments/assets/d90d32c6-5e52-41a0-bb32-c59d54f0771a)
