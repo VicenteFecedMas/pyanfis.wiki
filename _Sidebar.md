@@ -17,7 +17,7 @@
       - [Normalisation](https://github.com/VicenteFecedMas/pyanfis/wiki/Normalisation)
       - [Consequents](https://github.com/VicenteFecedMas/pyanfis/wiki/Consequents)
 - [Examples](https://github.com/VicenteFecedMas/pyanfis/wiki/Examples)
-   - [Time series estimation](https://github.com/VicenteFecedMas/pyanfis/wiki/TimeSeriesEstimation)
+   - [Time series forecasting](https://github.com/VicenteFecedMas/pyanfis/wiki/TimeSeriesForecasting)
 
 
 
