@@ -1,3 +1,5 @@
+In this example you will learn how to reproduce the original example of [Jang's]() paper on how to forecast chaotic time series.
+
 ```python
 from pyanfis import ANFIS
 from pyanfis.functions import Gauss
