@@ -11,7 +11,7 @@
       - [Backpropagation](https://github.com/VicenteFecedMas/pyanfis/wiki/Backpropagation)
       - [LSE](https://github.com/VicenteFecedMas/pyanfis/wiki/LSE)
       - [RLSE](https://github.com/VicenteFecedMas/pyanfis/wiki/RLSE)
-   - [Layers](https://github.com/VicenteFecedMas/pyanfis/wiki/Layers)
+   - [ANFIS](https://github.com/VicenteFecedMas/pyanfis/wiki/ANFIS)
       - [Antecedents](https://github.com/VicenteFecedMas/pyanfis/wiki/Antecedents)
       - [Rules](https://github.com/VicenteFecedMas/pyanfis/wiki/Rules)
       - [Normalisation](https://github.com/VicenteFecedMas/pyanfis/wiki/Normalisation)
