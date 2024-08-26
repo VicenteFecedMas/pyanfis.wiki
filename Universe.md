@@ -1,37 +1,60 @@
 ```python
-CLASS    pyanfis.functions.Universe(name, range, functions)
+CLASS    pyanfis.functions.Universe(parameters)
 ```
 
 ## Parameters
+The universe will receive a dictionary that inside will have a set of variables:
 - name(***str***) - name of the universe.
 - range(***tuple(float, float)***) - range of the universe, it should go from minimum to maximum.
 - functions(***dict***) - dictionary with the functions inside a universe.
 
+To be able to feed the parameters as a json, it has been decided to change the way they are fed from variables to a dictionary. Please see the example below.
+
 ## Example
 ```python
->>> from pyanfis.functions import LinearZ, LinearS, Gauss, Universe
-
+>>> import torch
+>>> 
+>>> from pyanfis.functions import Universe
+>>> 
 >>> # A universe will accept a universe name, a range where the
->>> # universe will be evaluated and a dictionari of functions
+>>> # universe will be evaluated and a dictionary of functions
 >>> # that will comprise the different linguistical variables
 >>> params = {
-       "name": "Dummy_Universe",
-       "range": (0, 3),
-       "functions": {
-           "Small": LinearZ(0, 2),
-           "Medium": Gauss(1.5, 1),
-           "Big": LinearS(1, 3)
-        }
-     }
-
->>> universe = Universe(**params)
-
+>>>    "name": "Dummy_Universe",
+>>>    "range": (0, 3),
+>>>    "functions": {
+>>>        "Small": {
+>>>            "type": "LinearZ",
+>>>            "parameters": {
+>>>                "shoulder": 0,
+>>>                "foot": 2                   
+>>>             }
+>>>         },
+>>>        "Medium": {
+>>>            "type": "Gauss",
+>>>            "parameters": {
+>>>                "mean": 1.5,
+>>>                "std": 1
+>>>            }
+>>>        },
+>>>        "Big": {
+>>>            "type": "LinearS",
+>>>            "parameters": {
+>>>                "foot": 1,
+>>>                "shoulder": 3
+>>>            }
+>>>        }
+>>>     }
+>>>  }
+>>> 
+>>> universe = Universe(params)
+>>> 
 >>> # The input tensor must be of dimension 3 (a universe only accepts
 >>> # batched tensors), we will create a tensor with 9 appearances that
 >>> # go from 0 to 3, and put them in a tensor that has 1 batch, 1 column
 >>> # and 9 rows. Each conlumn relates to a single universe.
 >>> x = torch.linspace(0, 3, 9).unsqueeze(0).unsqueeze(-1)
-
+>>> 
 >>> f_x = universe(x)
 >>> print(x)
 tensor([[[0.0000],
@@ -61,20 +84,6 @@ tensor([[[1.0000, 0.3247, 0.0000],
 ## Visualisation
 
 ```python
-from pyanfis.functions import LinearZ, LinearS, Gauss, Universe
-import matplotlib.pyplot as plt
-
-params = {
-       "name": "Dummy_Universe",
-       "range": (0, 3),
-       "functions": {
-           "Small": LinearZ(0, 2),
-           "Medium": Gauss(1.5, 1),
-           "Big": LinearS(1, 3)
-        }
-     }
-
-universe = Universe(**params)
 x = torch.linspace(0, 3, 100).unsqueeze(0).unsqueeze(-1) # A tensor with enough appearances for the function to be graphed properly
 f_x = universe(x)
 
