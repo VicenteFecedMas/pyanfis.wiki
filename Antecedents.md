@@ -7,50 +7,83 @@ $$
 where $x$ is the input to $node_i$ , and A, is the linguistic label (small , large, etc.) associated with this node function. In other words, $O_{i}^{1}$ is the membership function of $A_{i}$ and it specifies the degree to which the given $x$ satisfies the quantifier $A_{i}$. Parameters in this layer are referred to as premise parameters.
 
 ```python
-CLASS    pyanfis.antecedents.Antecedents(num_inputs)
+CLASS    pyanfis.antecedents.Antecedents(universes)
 ```
+
+## Parameters
+
 
 This class is used to define the range in which a variable is going to be defined in a fuzzy way, it is composed of several functions used to describe it. 
 
 ## Example
 ```python
->>> from pyanfis.antecedents import Antecedents
->>> from pyanfis.functions import LinearZ, LinearS, Gauss, Universe
 >>> import torch
-
->>> universe_1_params = {
->>>             "name": "Dummy_Universe_1",
->>>             "range": (0, 3),
->>>             "functions": {
->>>                 "Small": LinearZ(0, 2),
->>>                 "Medium": Gauss(1.5, 1),
->>>                 "Big": LinearS(1, 3)
+>>> 
+>>> from pyanfis.antecedents import Antecedents
+>>> 
+>>> params = {
+>>> "Input 1":{
+>>>    "name": "Dummy_Universe_1",
+>>>    "range": (0, 3),
+>>>    "functions": {
+>>>        "Small": {
+>>>            "type": "LinearZ",
+>>>            "parameters": {
+>>>                "shoulder": 0,
+>>>                "foot": 2                   
 >>>             }
->>>         }
->>>
->>> universe_2_params = {
->>>             "name": "Dummy_Universe_2",
->>>             "range": (0, 6),
->>>             "functions": {
->>>                 "Small": LinearZ(0, 4),
->>>                 "Medium": Gauss(3, 2),
->>>                 "Big": LinearS(2, 6)
+>>>         },
+>>>        "Medium": {
+>>>            "type": "Gauss",
+>>>            "parameters": {
+>>>                "mean": 1.5,
+>>>                "std": 1
+>>>            }
+>>>        },
+>>>        "Big": {
+>>>            "type": "LinearS",
+>>>            "parameters": {
+>>>                "foot": 1,
+>>>                "shoulder": 3
+>>>            }
+>>>        }
+>>>     }
+>>> },
+>>> "Input 2":{
+>>>    "name": "Dummy_Universe_2",
+>>>    "range": (0, 6),
+>>>    "functions": {
+>>>        "Small": {
+>>>            "type": "LinearZ",
+>>>            "parameters": {
+>>>                "shoulder": 0,
+>>>                "foot": 4                   
 >>>             }
->>>         }
->>>
->>> antecedents_params = {
->>>     "universes": {
->>>         "Input 1": Universe(**universe_1_params),
->>>         "Input 2": Universe(**universe_2_params)
->>>         }
->>>      }
-
->>> antecedents = Antecedents(**antecedents_params)
+>>>         },
+>>>        "Medium": {
+>>>            "type": "Gauss",
+>>>            "parameters": {
+>>>                "mean": 3,
+>>>                "std": 2
+>>>            }
+>>>        },
+>>>        "Big": {
+>>>            "type": "LinearS",
+>>>            "parameters": {
+>>>                "foot": 2,
+>>>                "shoulder": 5
+>>>            }
+>>>        }
+>>>     }
+>>> }
+>>> }
+>>> 
+>>> antecedents = Antecedents(params)
 >>> x_1 = torch.linspace(0, 3, 9).unsqueeze(0).unsqueeze(-1)
 >>> x_2 = torch.linspace(0, 6, 9).unsqueeze(0).unsqueeze(-1)
 >>> x = torch.cat((x_1, x_2), dim=2)
 >>> f_x = antecedents(x)
-
+>>> 
 >>> print(x)
 tensor([[[0.0000, 0.0000],
          [0.3750, 0.7500],
@@ -66,11 +99,11 @@ tensor([[[0.0000, 0.0000],
 tensor([[[1.0000, 0.3247, 0.0000, 1.0000, 0.3247, 0.0000],
          [0.8125, 0.5311, 0.0000, 0.8125, 0.5311, 0.0000],
          [0.6250, 0.7548, 0.0000, 0.6250, 0.7548, 0.0000],
-         [0.4375, 0.9321, 0.0625, 0.4375, 0.9321, 0.0625],
-         [0.2500, 1.0000, 0.2500, 0.2500, 1.0000, 0.2500],
-         [0.0625, 0.9321, 0.4375, 0.0625, 0.9321, 0.4375],
-         [0.0000, 0.7548, 0.6250, 0.0000, 0.7548, 0.6250],
-         [0.0000, 0.5311, 0.8125, 0.0000, 0.5311, 0.8125],
+         [0.4375, 0.9321, 0.0625, 0.4375, 0.9321, 0.0833],
+         [0.2500, 1.0000, 0.2500, 0.2500, 1.0000, 0.3333],
+         [0.0625, 0.9321, 0.4375, 0.0625, 0.9321, 0.5833],
+         [0.0000, 0.7548, 0.6250, 0.0000, 0.7548, 0.8333],
+         [0.0000, 0.5311, 0.8125, 0.0000, 0.5311, 1.0000],
          [0.0000, 0.3247, 1.0000, 0.0000, 0.3247, 1.0000]]], grad_fn=<IndexPutBackward0>)
 ```
 
