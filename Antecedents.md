@@ -12,7 +12,7 @@ CLASS    pyanfis.antecedents.Antecedents(universes)
 
 ## Parameters
 The antecedents will receive a dictionary that inside will have a set of [universes](https://github.com/VicenteFecedMas/pyanfis/wiki/Universe), 
-- name(***dict***) - dictionary with "Input 1", "Input 2", ... as keys and a universe as value.
+- name(***dict***) - dictionary with "Input 1", "Input 2", ... as keys and universes as values.
 
 
 This class is used to define the range in which a variable is going to be defined in a fuzzy way, it is composed of several functions used to describe it. 
