@@ -5,3 +5,7 @@ This will be the second layer of an ANFIS. Every node in this layer is a circle 
 
 Each node output represents the firing strength of a rule.
 
+```python
+
+```
+
