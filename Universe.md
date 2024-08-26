@@ -84,8 +84,7 @@ tensor([[[1.0000, 0.3247, 0.0000],
 ## Visualisation
 
 ```python
-x = torch.linspace(0, 3, 100).unsqueeze(0).unsqueeze(-1) # A tensor with enough appearances for the function to be graphed properly
-f_x = universe(x)
+import matplotlib.pyplot as plt
 
 plt.style.use("classic")
 plt.title(universe.name)
