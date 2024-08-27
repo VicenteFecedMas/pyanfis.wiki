@@ -6,14 +6,14 @@ First step is to get the necessary imports, in this case we will import PyTorch 
 
 ```python
 >>> import torch
->>> 
+>>> import json
+>>>
 >>> from pyanfis import ANFIS
 ```
 
 ### Parameters of the ANFIS
 The following json will contain all the parameters of the ANFIS. This new way of adding information to the system is explained in [here](https://github.com/VicenteFecedMas/pyanfis/wiki/ANFIS).
 
-The parameters are the indicated in 
 ```json
 {
     "antecedents": {
@@ -132,26 +132,19 @@ The parameters are the indicated in
 }
 ```
 
+To import the data that is about to be loaded into the model, you just need to open the previous json using:
 ```python
-model.create_rules_base([
-    "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Small and x(t) is Small",
-    "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Small and x(t) is Big",
-    "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Big and x(t) is Small",
-    "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Big and x(t) is Big",
-    "If x(t-18) is Small and x(t-12) is Big and x(t-6)is Small and x(t) is Small",
-    "If x(t-18) is Small and x(t-12) is Big and x(t-6) is Small and x(t) is Big",
-    "If x(t-18) is Small and x(t-12) is Big and x(t-6) is Big and x(t) is Small",
-    "If x(t-18) is Small and x(t-12) is Big and x(t-6) is Big and x(t) is Big",
-    "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Small and x(t) is Small",
-    "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Small and x(t) is Big",
-    "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Big and x(t) is Small",
-    "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Big and x(t) is Big",
-    "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Small and x(t) is Small",
-    "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Small and x(t) is Big",
-    "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Big and x(t) is Small",
-    "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Big and x(t) is Big"
-])
+>>> with open('data.json', 'r') as f:
+>>>     data = json.load(f)
 ```
+
+
+And to load the data into the model:
+```python
+>>> model = ANFIS(**data) # Remember to put the two asterisks in front of the data that is about to get imported
+```
+
+### Creating the training data
 
 ```python
 ts = 1
