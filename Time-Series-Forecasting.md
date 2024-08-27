@@ -1,38 +1,135 @@
-In this example you will learn how to reproduce the original example of [Jang's]() paper on how to forecast chaotic time series.
+In this example you will learn how to reproduce the original example of [Jang's](https://dns2.asia.edu.tw/~ysho/YSHO-English/2000%20Engineering/PDF/IEE%20Tra%20Sys%20Man%20Cyb23,%20665.pdf) paper on how to forecast chaotic time series.
+
+
+### Imports
+First step is to get the necessary imports, in this case we will import PyTorch and pyANFIS.
 
 ```python
-from pyanfis import ANFIS
-from pyanfis.functions import Gauss
-
-import torch
+>>> import torch
+>>> 
+>>> from pyanfis import ANFIS
 ```
 
-```python
-model = ANFIS(num_inputs=4, num_outputs=1, system_type="Takagi-Sugeno", parameters_update="forward")
-```
+### Parameters of the ANFIS
+The following json will contain all the parameters of the ANFIS. This new way of adding information to the system is explained in [here](https://github.com/VicenteFecedMas/pyanfis/wiki/ANFIS).
 
-```python
-model.inputs["Input 1"].range = 0, 2
-model.inputs["Input 1"].name = "x(t)"
-model.inputs["Input 1"].functions["Small"] = Gauss(0.5, 0.5)
-model.inputs["Input 1"].functions["Big"] = Gauss(1.5, 0.5)
-
-model.inputs["Input 2"].range = 0, 2
-model.inputs["Input 2"].name = "x(t-6)"
-model.inputs["Input 2"].functions["Small"] = Gauss(0.5, 0.5)
-model.inputs["Input 2"].functions["Big"] = Gauss(1.5, 0.5)
-
-model.inputs["Input 3"].range = 0, 2
-model.inputs["Input 3"].name = "x(t-12)"
-model.inputs["Input 3"].functions["Small"] = Gauss(0.5, 0.5)
-model.inputs["Input 3"].functions["Big"] = Gauss(1.5, 0.5)
-
-model.inputs["Input 4"].range = 0, 2
-model.inputs["Input 4"].name = "x(t-18)"
-model.inputs["Input 4"].functions["Small"] = Gauss(0.5, 0.5)
-model.inputs["Input 4"].functions["Big"] = Gauss(1.5, 0.5)
-
-model.outputs["Output 1"].name = "x(t+6)"
+The parameters are the indicated in 
+```json
+{
+    "antecedents": {
+        "Input 1": {
+            "name": "x(t)",
+            "range": [0, 2],
+            "functions": {
+                "Small": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 0.5,
+                        "std": 0.5
+                    }
+                },
+                "Big": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 1.5,
+                        "std": 0.5
+                    }
+                }
+            }
+        },
+        "Input 2": {
+            "name": "x(t-6)",
+            "range": [0, 2],
+            "functions": {
+                "Small": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 0.5,
+                        "std": 0.5
+                    }
+                },
+                "Big": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 1.5,
+                        "std": 0.5
+                    }
+                }
+            }
+        },
+        "Input 3": {
+            "name": "x(t-12)",
+            "range": [0, 2],
+            "functions": {
+                "Small": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 0.5,
+                        "std": 0.5
+                    }
+                },
+                "Big": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 1.5,
+                        "std": 0.5
+                    }
+                }
+            }
+        },
+        "Input 4": {
+            "name": "x(t-18)",
+            "range": [0, 2],
+            "functions": {
+                "Small": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 0.5,
+                        "std": 0.5
+                    }
+                },
+                "Big": {
+                    "type": "Gauss",
+                    "parameters": {
+                        "mean": 1.5,
+                        "std": 0.5
+                    }
+                }
+            }
+        }
+    },
+    "rules": {
+        "intersection": "larsen",
+        "rules_base": [
+            "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Small and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Small and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Big and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Small and x(t-6) is Big and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Big and x(t-6)is Small and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Big and x(t-6) is Small and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Big and x(t-6) is Big and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Small and x(t-12) is Big and x(t-6) is Big and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Small and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Small and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Big and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Small and x(t-6) is Big and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Small and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Small and x(t) is Big then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Big and x(t) is Small then x(t+6) is ...",
+            "If x(t-18) is Big and x(t-12) is Big and x(t-6) is Big and x(t) is Big then x(t+6) is ..."
+        ]
+    },
+    "consequents": {
+        "Output 1": {
+            "type": "Takagi-Sugeno",
+            "name": "x(t+6)",
+            "parameters":{
+                "parameters_update": "forward",
+                "algorithm": "RLSE"
+            }
+        }
+    }
+}
 ```
 
 ```python
