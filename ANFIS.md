@@ -3,9 +3,12 @@ System modelling based on conventional mathematical tools (e.g., differential eq
 1. No standard methods exist for transforming human knowledge or experience into the rule base and database of a fuzzy inference system.
 2. There is a need for effective methods for tuning the membership functions (MF’s) so as to minimize the output error measure or maximize performance index.
 
-In this perspective, the aim of this paper is to suggest a novel architecture called Adaptive-Network-based Fuzzy Inference System, or simply ANFIS, which can serve as a basis for constructing a set of fuzzy if-then rules with appropriate membership functions to generate the stipulated input-output pairs.
+In this perspective, the aim of this library is to suggest a novel architecture called Adaptive-Network-based Fuzzy Inference System, or simply ANFIS, which can serve as a basis for constructing a set of fuzzy if-then rules with appropriate membership functions to generate the stipulated input-output pairs.
 
 ## Example
+> [!NOTE]  
+> The following will be a brief example on how to instantiate a dummy ANFIS model, please keep reading to get a more in detail explanation of each part.
+
 ```python
 >>> parameters = {
 >>> "antecedents": {
@@ -111,3 +114,41 @@ tensor([[[[5.0000],
           [5.0000],
           [5.0000]]]], grad_fn=<IndexPutBackward0>)
 ```
+
+### Input format
+The parameters can be stored as as a json with all the parameters or as 3 different jsons, storing: antecedent parameters, rules parameters, consequent parameters.
+
+### Antecedents parameters
+The parameters will always be a group of universes. The input to a universe should look like:
+
+```json
+{
+    "name": "Num_1",
+    "range": [0, 10],
+    "functions": {
+        "Small": {
+            "type": "LinearZ",
+            "parameters": {
+                "foot": 10,
+                "shoulder": 0
+            }
+        },
+        "Big": {
+            "type": "LinearS",
+            "parameters": {
+                "shoulder": 10,
+                "foot": 0
+            }
+        }
+    }
+}
+```
+
+It will have as main keys:
+- name(***str***): name of the universe.
+- range(***list***): list with two numbers, a minimum and a maximum.
+- functions(***dictionary***): dictionary with all of the properties of the functions.
+ 
+All the keys inside the functions are strings, and the values inside them are dictionaries with:
+- type(***str***): name of the type of the function.
+- parameters(***dictionary***): dictionary that contain the values of the parameters.
