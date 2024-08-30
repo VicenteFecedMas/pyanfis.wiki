@@ -4,11 +4,40 @@ CLASS    pyanfis.functions.Universe(parameters)
 
 ## Parameters
 The universe will receive a dictionary that inside will have a set of variables:
-- name(***str***) - name of the universe.
-- range(***tuple(float, float)***) - range of the universe, it should go from minimum to maximum.
-- functions(***dict***) - dictionary with the functions inside a universe.
 
-To be able to feed the parameters as a json, it has been decided to change the way they are fed from variables to a dictionary. Please see the example below.
+```json
+{
+    "name": "Num_1",
+    "range": [0, 10],
+    "functions": {
+        "Small": {
+            "type": "LinearZ",
+            "parameters": {
+                "foot": 10,
+                "shoulder": 0
+            }
+        },
+        "Big": {
+            "type": "LinearS",
+            "parameters": {
+                "shoulder": 10,
+                "foot": 0
+            }
+        }
+    }
+}
+```
+
+It will have as main keys:
+- name(***str***): name of the universe.
+- range(***list***): list with two numbers, a minimum and a maximum.
+- functions(***dictionary***): dictionary with all of the properties of the functions.
+ 
+All the keys inside the functions are strings, and the values inside them are dictionaries with:
+- type(***str***): name of the type of the function.
+- parameters(***dictionary***): dictionary that contain the values of the parameters.
+
+Each key inside the parameters will be the name of the parameter and each value will be either an ***int*** or a ***float*** that will give the value to the parameter.
 
 ## Example
 ```python
