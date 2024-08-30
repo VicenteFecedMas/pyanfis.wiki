@@ -121,34 +121,3 @@ The parameters can be stored as as a json with all the parameters or as 3 differ
 ### Antecedents parameters
 The parameters will always be a group of universes. The input to a universe should look like:
 
-```json
-{
-    "name": "Num_1",
-    "range": [0, 10],
-    "functions": {
-        "Small": {
-            "type": "LinearZ",
-            "parameters": {
-                "foot": 10,
-                "shoulder": 0
-            }
-        },
-        "Big": {
-            "type": "LinearS",
-            "parameters": {
-                "shoulder": 10,
-                "foot": 0
-            }
-        }
-    }
-}
-```
-
-It will have as main keys:
-- name(***str***): name of the universe.
-- range(***list***): list with two numbers, a minimum and a maximum.
-- functions(***dictionary***): dictionary with all of the properties of the functions.
- 
-All the keys inside the functions are strings, and the values inside them are dictionaries with:
-- type(***str***): name of the type of the function.
-- parameters(***dictionary***): dictionary that contain the values of the parameters.
