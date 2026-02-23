@@ -1,1 +1,1 @@
-Welcome to the pyanfis wiki! In here you will find a documentation of the use of the code and some examples of use.
+Welcome to the pyanfis wiki! Due to complexity issues, I have decided to put all the documentation in here instead of attempting to create a full fledged webpage 🥹. If you do not understand something or you cannot find the info you are looking for feel free to open an Issue and I will take a look into it as soon as possible 😉.
